@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import {DomSanitizer, SafeUrl} from '@angular/platform-browser';
 import {NgClass, NgComponentOutlet, ViewportScroller} from '@angular/common';
-import {OhsomeApi} from '@giscience/ohsome-js-utils';
 
 import moment from 'moment';
 import {QueryHandler, timeSeriesHandler} from '../queryHandler/TimeSeriesHandler';
@@ -23,8 +22,7 @@ import {OqtApiMetadataProviderService} from '../../02_quality/oqt-api-metadata-p
 import {groupByTagHandler} from '../queryHandler/GroupByTagHandler';
 import {StateService} from '../../singelton-services/state.service';
 import {getMeasureLabel} from '../../shared/utils/form.utils';
-import Response = OhsomeApi.v1.response.Response;
-import GroupByResponse = OhsomeApi.v1.response.GroupByResponse;
+import {getUnitByMeasure} from './result.utils';
 
 declare const $: any;
 
@@ -52,31 +50,12 @@ export class ResultComponent implements OnInit, AfterViewInit/*, AfterContentIni
   public formValues = input.required<any>();
   public boundaryType: string;
   private data: any;
-  public response: Response;
-  // intit on creation
+
+  // init on creation
   readonly permalink: string = window.location.href;
 
   public error: FeaturesError;
   public isLoading = false;
-
-  public UNITS = {
-    '': {
-      units: ['', 'k'],
-      factor: 1000
-    },
-    'meter': {
-      units: ['m', 'km'],
-      factor: 1000
-    },
-    'm': {
-      units: ['m', 'km'],
-      factor: 1000
-    },
-    'm²': {
-      units: ['㎡', '㎢'],
-      factor: 1000000
-    }
-  };
 
   protected handlerComponent = signal<Type<unknown> | null>(null);
   protected handlerInputs = signal<{}>({});
@@ -101,7 +80,7 @@ export class ResultComponent implements OnInit, AfterViewInit/*, AfterContentIni
 
   ngOnInit() {
 
-    this.unit = OhsomeApi.v1.format.Unit.getUnitByMeasure(this.formValues().measure);
+    this.unit = getUnitByMeasure(this.formValues().measure);
 
     this.isLoading = true;
 
@@ -178,6 +157,5 @@ export class ResultComponent implements OnInit, AfterViewInit/*, AfterContentIni
     this.stateService.openPermalinkDialog(this.permalink);
   }
 
-  protected readonly GroupByResponse = GroupByResponse;
   protected readonly getMeasureLabel = getMeasureLabel;
 }

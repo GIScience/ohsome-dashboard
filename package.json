@@ -30,7 +30,6 @@
     "@angular/platform-browser": "^22.2.0",
     "@angular/router": "^22.2.0",
     "@geoman-io/leaflet-geoman-free": "^2.20.2",
-    "@giscience/ohsome-js-utils": "^0.6.5",
     "@turf/area": "^7.4.0",
     "@turf/bbox": "^7.4.0",
     "@turf/bbox-polygon": "^7.4.0",

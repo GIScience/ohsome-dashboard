@@ -2,9 +2,7 @@ import {BBox, Feature, MultiPolygon, Polygon} from 'geojson';
 import {featureCollection, polygon} from '@turf/helpers';
 import {default as bbox2geojson} from '@turf/bbox-polygon';
 import union from '@turf/union';
-import {OhsomeApi} from '@giscience/ohsome-js-utils';
-
-const Bpolys = OhsomeApi.v1.request.Bpolys;
+import {Bboxes, Bpolys} from './aoi';
 
 /**
  * parses bpolys or bboxes pipe separated strings to objects
@@ -59,7 +57,7 @@ export function toPolygonFeatures(formValues: Partial<{
   const {bpolys, bboxes} = formValues;
 
   if (bboxes) {
-    const bboxesInstance = new OhsomeApi.v1.request.Bboxes().parse(bboxes);
+    const bboxesInstance = new Bboxes().parse(bboxes);
     const features: Feature<Polygon, { id: string, display_name: string }>[] = bboxesInstance.boundaries.map(
       (bbox, index) => {
         const id = (bbox.id) ? String(bbox.id) : `box ${index + 1}`;

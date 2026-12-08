@@ -15,11 +15,10 @@ import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import * as L from 'leaflet';
 import {LatLngBounds, Layer, LayerOptions, LeafletEvent, LeafletMouseEvent, PM} from 'leaflet';
 import '@geoman-io/leaflet-geoman-free';
-import {OhsomeApi} from '@giscience/ohsome-js-utils';
 import mask from '@turf/mask';
 import {BoundaryInputComponentInteractionType, BoundaryInputComponentOptions, Userlayer} from '../../shared-types';
 import area from '@turf/area';
-import OhsomeApiRequest = OhsomeApi.v1.request;
+import {Bboxes, Bpolys} from '../../utils/aoi';
 
 @Component({
   selector: 'app-boundary-input',
@@ -174,7 +173,7 @@ export class BoundaryInputComponent implements ControlValueAccessor, AfterViewIn
     if (this.interactionType == 'bbox') {
       if (value !== '') this.map.pm.disableDraw('Rectangle');
 
-      const bboxes = new OhsomeApiRequest.Bboxes().parse(value);
+      const bboxes = new Bboxes().parse(value);
       bboxes.boundaries.forEach(bbox => {
         const geom = bbox.geometry;
         const coords = geom.split(',').map(coord => parseFloat(coord));
@@ -191,7 +190,7 @@ export class BoundaryInputComponent implements ControlValueAccessor, AfterViewIn
       });
     } else /*if (this.options.type == "bpoly")*/ {
       if (value !== '') this.map.pm.disableDraw('Polygon');
-      const bpolys = new OhsomeApiRequest.Bpolys().parse(value);
+      const bpolys = new Bpolys().parse(value);
       bpolys.boundaries.forEach(bpoly => {
         console.log('updateMapFromValue::bpoly', bpoly.geometry);
         const geom = bpoly.geometry;
