@@ -43,6 +43,8 @@ export function translationsInitializerFactory(provider: StateService) {
     const appLanguage = documentLanguage ?? "en";
     provider.updatePartialState({appLanguage});
 
+    localStorage.setItem('locale', appLanguage);
+
     if (appLanguage === 'en') return;
 
     try {
