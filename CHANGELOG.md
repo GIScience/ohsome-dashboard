@@ -3,7 +3,15 @@ Changelog
 
 ## current
 
-fix: attributes of thematic accuracy indicators are now parsed from URL
+* fix: attributes of thematic accuracy indicators are now parsed from URL ([#107])
+* fix: set locale on app load ([#114])
+* feat: add option to clip OQAPI indicators ([#109])
+* build: upgrade to node 26
+* fix(test): disable Node 26 built-in webstorage so jsdom localStorage is used
+
+[#107]: https://github.com/GIScience/ohsome-dashboard/pull/107
+[#109]: https://github.com/GIScience/ohsome-dashboard/pull/109
+[#114]: https://github.com/GIScience/ohsome-dashboard/pull/114
 
 ## 2.2.0
 

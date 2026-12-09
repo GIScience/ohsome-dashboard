@@ -12,7 +12,7 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 
 ## Setup
 
-Use node ^22.0.0 || ^24.0.0
+Use node ^26.0.0
 
 The following steps describe possible setups using `npm`.
 

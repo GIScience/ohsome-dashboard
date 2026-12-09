@@ -33,7 +33,7 @@ pipeline {
           echo env.BUILD_NUMBER
           echo env.TAG_NAME
         }
-        nodejs('NodeJS 24') {
+        nodejs('NodeJS 26') {
           sh 'npm clean-install'
         }
       }
@@ -46,7 +46,7 @@ pipeline {
 
     stage ('Build') {
       steps {
-        nodejs('NodeJS 24') {
+        nodejs('NodeJS 26') {
           sh 'npm run build:prod'
         }
       }
@@ -59,7 +59,7 @@ pipeline {
 
     stage ('Test') {
       steps {
-        nodejs('NodeJS 24') {
+        nodejs('NodeJS 26') {
           sh 'npm run test:ci'
         }
       }
@@ -84,7 +84,7 @@ pipeline {
             } else {
               SONAR_CLI_PARAMETER += "-Dsonar.branch.name=${env.BRANCH_NAME}"
             }
-            nodejs('NodeJS 24') {
+            nodejs('NodeJS 26') {
               sh "${scannerHome}/bin/sonar-scanner " + SONAR_CLI_PARAMETER
             }
           }

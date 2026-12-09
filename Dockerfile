@@ -1,4 +1,4 @@
-FROM node:24 AS build-step
+FROM node:26 AS build-step
 
 RUN mkdir /app
 WORKDIR /app
