@@ -201,9 +201,9 @@
           "configurations": {
             "ci": {
               "watch": false,
-              "reporters": ["minimal", "junit"],
-              "coverageReporters": ["lcovonly"],
-              "outputFile": "coverage/lcov.info"
+              "reporters": ["minimal"],
+              "coverage": true,
+              "coverageReporters": ["lcovonly"]
             },
             "coverage": {
               "watch": false,
