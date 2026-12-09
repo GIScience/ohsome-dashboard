@@ -162,6 +162,16 @@ export class IndicatorResultComponent implements OnInit {
     // make sure the title of yaxis has enough space
     Utils.setObjectProperty(rawPlotlyDataLayoutConfig, 'layout.yaxis.automargin', true);
 
+    // since plotly.js v4 overlaying axes default to tickmode 'sync', which aligns their ticks
+    // with the base axis and produces unrounded tick values; keep the previous 'auto' behaviour
+    // can be removed if ohsome quality api sets the tickmode properly
+    const layout = rawPlotlyDataLayoutConfig.layout ?? {};
+    for (const [key, axis] of Object.entries(layout)) {
+      if (/^[xy]axis\d*$/.test(key) && axis?.overlaying && axis.tickmode === undefined) {
+        axis.tickmode = 'auto';
+      }
+    }
+
     this.plotlyDataLayoutConfig = rawPlotlyDataLayoutConfig;
   }
 }

@@ -6,7 +6,7 @@ import Utils from '../../../utils';
 import {unionFeatureDisplayNames, unionPolygonFeatures} from '../../shared/utils/boundaries.utils';
 import {Feature, MultiPolygon, Polygon} from 'geojson';
 import type {components, paths} from '../../ohsomeapi/ohsome-api-v2-types';
-import {Layout, PlotData, PlotlyDataLayoutConfig} from 'plotly.js-dist-min';
+import {Layout, PlotlyDataLayoutConfig, ScatterData} from 'plotly.js-dist-min';
 import {OqtApiMetadataProviderService} from '../../02_quality/oqt-api-metadata-provider.service';
 import {getFilterFromFormValues, getMeasureLabel} from '../../shared/utils/form.utils';
 import {QueryHandler, StatsFormValues} from './TimeSeriesHandler';
@@ -60,7 +60,7 @@ export const groupByTagHandler: QueryHandler<FeaturesResponse> = {
     const x = groupByResult.timestamp;
     const length = x.length;
 
-    const traces: Partial<PlotData>[] = Object.entries(groupByResult.group).map(([key, value]): Partial<PlotData> => {
+    const traces: Partial<ScatterData>[] = Object.entries(groupByResult.group).map(([key, value]): Partial<ScatterData> => {
       return {
         x,
         y: value as number[],

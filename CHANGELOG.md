@@ -11,6 +11,7 @@ Changelog
 * build: upgrade to vitest 5
 * chore: upgrade appwrite from v24.0.0 to v30.0.0
 * chore: major upgrade for prism-code-editor from 3.4.0 to 5.4.0
+* chore: major upgrade for plotly.js-dist-min from 3.7.0 to 4.3.1
 
 [#107]: https://github.com/GIScience/ohsome-dashboard/pull/107
 [#109]: https://github.com/GIScience/ohsome-dashboard/pull/109

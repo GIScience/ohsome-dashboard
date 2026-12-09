@@ -131,6 +131,26 @@ describe('IndicatorResultComponent', () => {
     expect(component.displayQualityLabel).toBe('Test Label');
   });
 
+  it('should use auto tick mode for overlaying axes without explicit tickmode', () => {
+    const figure = {
+      data: [],
+      layout: {
+        yaxis: {title: {text: 'count'}},
+        yaxis2: {overlaying: 'y', side: 'right'},
+        yaxis3: {overlaying: 'y', tickmode: 'linear'},
+      }
+    };
+
+    // allow usage of any to access private method
+    // eslint-disable-next-line  @typescript-eslint/no-explicit-any
+    (component as any).setChartData(figure);
+
+    const layout = component.plotlyDataLayoutConfig?.layout as Record<string, {tickmode?: string}>;
+    expect(layout['yaxis'].tickmode).toBeUndefined();
+    expect(layout['yaxis2'].tickmode).toBe('auto');
+    expect(layout['yaxis3'].tickmode).toBe('linear');
+  });
+
   it('should return the correct display quality label', () => {
 
     // Mock the metadata provider service to return the mock metadata
