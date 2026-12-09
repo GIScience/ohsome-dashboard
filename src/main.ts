@@ -13,7 +13,6 @@ import {
   ohsomeApiMetadataProviderFactory,
   oqtApiAttributeProviderFactory,
   oqtApiMetadataProviderFactory,
-  preparePrismToRenderOhsomeFilterLangauge,
   translationsInitializerFactory,
 } from './app-initializers';
 import {authInterceptor} from './app/interceptors/auth.interceptor';
@@ -42,10 +41,6 @@ bootstrapApplication(AppComponent, {
     }),
     provideAppInitializer(() => {
       const initializerFn = (oqtApiAttributeProviderFactory)(inject(OqtApiMetadataProviderService));
-      return initializerFn();
-    }),
-    provideAppInitializer(() => {
-      const initializerFn = (preparePrismToRenderOhsomeFilterLangauge)();
       return initializerFn();
     }),
     provideAppInitializer(() => {

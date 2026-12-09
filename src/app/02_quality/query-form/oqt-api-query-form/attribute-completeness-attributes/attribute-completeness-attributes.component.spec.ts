@@ -5,13 +5,12 @@ import {OqtApiMetadataProviderService} from '../../../oqt-api-metadata-provider.
 import OqtApiMetadataProviderServiceMock from '../../../oqt-api-metadata-provider.service.mock';
 import {provideHttpClient} from '@angular/common/http';
 import {NgForm} from '@angular/forms';
-import {provideAppInitializer, SimpleChange} from '@angular/core';
+import {SimpleChange} from '@angular/core';
 import {oqtAttributesResponseMock} from '../../../oqt-api-metadata.response.mock';
 import {OqtAttribute, RawTopicMetadata, Topic} from '../../../types/types';
 import {PrismEditorComponent} from '../../../../shared/components/prism-editor/prism-editor.component';
 import {By} from '@angular/platform-browser';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import {preparePrismToRenderOhsomeFilterLangauge} from '../../../../../app-initializers';
 
 describe('AttributeCompletenessIndicatorComponent', () => {
   let component: AttributeCompletenessAttributesComponent;
@@ -31,10 +30,6 @@ describe('AttributeCompletenessIndicatorComponent', () => {
       providers: [
         NgForm,
         {provide: OqtApiMetadataProviderService, useValue: OqtApiMetadataProviderServiceMock},
-        provideAppInitializer(() => {
-          const initializerFn = (preparePrismToRenderOhsomeFilterLangauge)();
-          return initializerFn();
-        }),
         provideHttpClient()
       ]
     })

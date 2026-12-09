@@ -5,9 +5,7 @@ import {OqtApiMetadataProviderService} from '../../../oqt-api-metadata-provider.
 import OqtApiMetadataProviderServiceMock from '../../../oqt-api-metadata-provider.service.mock';
 import {provideHttpClient} from '@angular/common/http';
 import {NgForm} from '@angular/forms';
-import {provideAppInitializer} from '@angular/core';
 import {PrismEditorComponent} from '../../../../shared/components/prism-editor/prism-editor.component';
-import {preparePrismToRenderOhsomeFilterLangauge} from '../../../../../app-initializers';
 import {beforeEach, describe, expect, it} from "vitest";
 
 
@@ -23,10 +21,6 @@ describe('ThematicAccuracyIndicatorComponent', () => {
         providers: [
           NgForm,
           {provide: OqtApiMetadataProviderService, useValue: OqtApiMetadataProviderServiceMock},
-          provideAppInitializer(() => {
-            const initializerFn = (preparePrismToRenderOhsomeFilterLangauge)();
-            return initializerFn();
-          }),
           provideHttpClient()
         ]
       })
@@ -85,10 +79,6 @@ describe('ThematicAccuracyIndicatorComponent', () => {
         providers: [
           NgForm,
           {provide: OqtApiMetadataProviderService, useValue: OqtApiMetadataProviderServiceMock},
-          provideAppInitializer(() => {
-            const initializerFn = (preparePrismToRenderOhsomeFilterLangauge)();
-            return initializerFn();
-          }),
           provideHttpClient()
         ]
       })

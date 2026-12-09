@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Input, NgZone, OnChanges, OnInit, signal, SimpleChange, SimpleChanges, ViewChild, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Input, NgZone, OnChanges, OnInit, signal, SimpleChange, SimpleChanges, viewChild } from '@angular/core';
 import { ControlContainer, NgForm, FormsModule } from '@angular/forms';
 import {OqtApiMetadataProviderService} from '../../../oqt-api-metadata-provider.service';
 import {OqtAttribute, Topic} from '../../../types/types';
@@ -10,7 +10,6 @@ import {
 } from '../../../../shared/components/form-validation-messages/form-validation-messages.component';
 
 declare const $: any;
-declare const Prism;
 
 @Component({
     selector: 'app-attribute-completeness-attributes',
@@ -28,8 +27,6 @@ export class AttributeCompletenessAttributesComponent implements OnInit, OnChang
   @Input() hashParams!: URLSearchParams;
   @Input({required: true}) indicatorKey!: string;
 
-  @ViewChild('attributeFilter', {static: false}) preElem: ElementRef<HTMLPreElement>;
-
   customAttributeLabelElement = viewChild<ElementRef<HTMLDivElement>>('customAttributeLabelElement')
 
   attributes: Record<string, Record<string, OqtAttribute>>;
@@ -39,6 +36,9 @@ export class AttributeCompletenessAttributesComponent implements OnInit, OnChang
   useCustomFilterMode = signal(false);
   customFilterTitle = signal<string>('');
   customFilterDefinition = signal<string>('');
+
+  // filter definition of the predefined attribute shown in the attribute details modal
+  attributeFilterDetails = signal<string>('');
 
   // draft state: what the editor modal is currently editing.
   // only copied into customFilterTitle/customFilterDefinition once the user confirms a valid filter
@@ -134,15 +134,12 @@ export class AttributeCompletenessAttributesComponent implements OnInit, OnChang
     const attributeKey = event.data["attributeKey"] as string;
     const attribute = this.attributes[this.selectedTopic.key][attributeKey];
 
-    const highlightedHTML = Prism.highlight(attribute.filter, Prism.languages['ohsome-filter'], 'ohsome-filter');
-
     // set content for the modal window with attribute metadata
     $('#attribute-details #title')
       .html(`<span class="ui circular label">${this.selectedTopic.name}</span><br>${attribute.name}`);
     // $('#attribute-details #description')
     //   .html(attribute.description);
-    $('#attribute-details #attributeFilter')
-      .html(highlightedHTML);
+    this.attributeFilterDetails.set(attribute.filter);
 
     this.openAttributeDetailsModal()
   }

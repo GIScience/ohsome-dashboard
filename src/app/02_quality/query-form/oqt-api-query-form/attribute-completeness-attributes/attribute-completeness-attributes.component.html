@@ -1,4 +1,5 @@
-<h5 style="margin-top: 0.8rem" i18n>Check the topic "{{ selectedTopic.name }}" on having the following attribute(s):</h5>
+<h5 style="margin-top: 0.8rem" i18n>Check the topic "{{ selectedTopic.name }}" on having the following
+  attribute(s):</h5>
 
 <div class="editable-attributes">
   @if (!useCustomFilterMode()) {
@@ -24,7 +25,7 @@
       @if (customFilterTitle()) {
         <div #customAttributeLabelElement class="ui blue basic label">
           <div>{{ customFilterTitle() }}</div>
-          <div><i (click)="cancelCustomFilter()" (keydown.enter)="triggerClick($event)"  tabindex="0"
+          <div><i (click)="cancelCustomFilter()" (keydown.enter)="triggerClick($event)" tabindex="0"
                   class="delete icon"></i></div>
         </div>
       } @else {
@@ -59,7 +60,12 @@
       <!--      </div>-->
       <div class="column">
         <h4 class="ui header" i18n>ohsome Filter definition:</h4>
-        <pre><code #attributeFilter id="attributeFilter" class="language-ohsome-filter" i18n>Filter text will be set automatically</code></pre>
+        <app-prism-editor id="attributeFilter"
+                          [readonly]="true"
+                          [value]="attributeFilterDetails()"
+                          [backgroundColor]="'white'"
+                          [partialSetupOptions]="{lineNumbers:false}">
+        </app-prism-editor>
       </div>
     </div>
   </div>
@@ -127,7 +133,8 @@
     <!-- these functions will be implemented later-->
     <!--    <div class="ui blue left floated basic button"><i class="checkmark icon"></i>Validate</div>-->
     <!--    <div class="ui blue left floated basic button"><i class="save icon"></i>Save in Browser Cache</div>-->
-    <app-form-validation-messages class="attribute-filter-errors" [messages]="customFilterMessages()" [arrowDirection]="'right'"/>
+    <app-form-validation-messages class="attribute-filter-errors" [messages]="customFilterMessages()"
+                                  [arrowDirection]="'right'"/>
     <div
       class="ui green approve button"
       [class.disabled]="!isCustomFilterValid()"
@@ -137,6 +144,7 @@
       i18n
     >OK
     </div>
-    <div class="ui red cancel button" tabindex="0" role="button" (keydown.enter)="triggerClick($event)" i18n>Cancel</div>
+    <div class="ui red cancel button" tabindex="0" role="button" (keydown.enter)="triggerClick($event)" i18n>Cancel
+    </div>
   </div>
 </div>
