@@ -2,7 +2,11 @@ import {BBox, Feature, MultiPolygon, Polygon} from 'geojson';
 import {featureCollection, polygon} from '@turf/helpers';
 import {default as bbox2geojson} from '@turf/bbox-polygon';
 import union from '@turf/union';
+import truncate from '@turf/truncate';
 import {Bboxes, Bpolys} from './aoi';
+
+const UNION_COORDINATE_PRECISION = 6;
+
 
 /**
  * parses bpolys or bboxes pipe separated strings to objects
@@ -168,11 +172,29 @@ export function unionPolygonFeatures(
     const label = getLabel(feature, `area ${index + 1}`);
     return toLabeledFeature(feature, label);
   });
-  const unionedFeature = (features.length === 1)? labelledFeatures[0] : union(featureCollection(features));
+  const unionedFeature = (features.length === 1) ? labelledFeatures[0] : unionWithConsistentPrecision(features);
   if (unionedFeature) {
     const displayName = unionFeatureDisplayNames(labelledFeatures);
     return toLabeledFeature(unionedFeature, displayName);
   } else {
     throw new Error("Couldn't union the given PolygonFeatures");
   }
+}
+
+function unionWithConsistentPrecision(
+  features: Feature<Polygon | MultiPolygon>[]
+): Feature<Polygon | MultiPolygon> | null {
+  const normalizedFeatures = features.map(
+    feature => truncate(feature, {precision: UNION_COORDINATE_PRECISION, mutate: false})
+  );
+
+  let unionedFeature: Feature<Polygon | MultiPolygon> | null;
+  try {
+    unionedFeature = union(featureCollection(normalizedFeatures));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Couldn't union the given PolygonFeatures: ${message}`);
+  }
+
+  return unionedFeature && truncate(unionedFeature, {precision: UNION_COORDINATE_PRECISION, mutate: true});
 }

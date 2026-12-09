@@ -29,6 +29,34 @@ describe('bonudaries.utils', () => {
 
   });
 
+  it('unionPolygonFeatures(features) should produce clean, noded coordinates for adjacent boundaries with mismatched simplification', () => {
+    // regression test for old bug, where a simplified and not simplified boundary caused an error when unioned
+    const p1: [number, number] = [7.065792, 52.241233];
+    const p2: [number, number] = [7.059722, 52.245102];
+    const p3: [number, number] = [7.061772, 52.243796];
+    const p4: [number, number] = [7.063702, 52.242565];
+
+    const simplified: Feature<Polygon> = {
+      type: 'Feature', id: 'simplified', properties: {},
+      geometry: {type: 'Polygon', coordinates: [[p1, p2, [7.05, 52.235], p1]]},
+    };
+    const nonSimplified: Feature<Polygon> = {
+      type: 'Feature', id: 'detailed', properties: {},
+      geometry: {type: 'Polygon', coordinates: [[p3, p4, [7.075, 52.25], p3]]},
+    };
+
+    const result = unionPolygonFeatures([simplified, nonSimplified]);
+
+    const coordinates = (result.geometry as Polygon).coordinates[0];
+    for (const [lon, lat] of coordinates) {
+      expect(lon).toBe(Number(lon.toFixed(6)));
+      expect(lat).toBe(Number(lat.toFixed(6)));
+    }
+    // the crossing introduced by the mismatched simplification must resolve to the
+    // original, exact vertex rather than a numerically-nearby but distinct one
+    expect(coordinates).toContainEqual(p4);
+  });
+
   function makeFeature(properties: Record<string, unknown> | null, id?: string | number): Feature<Point> {
     return {
       type: 'Feature',
