@@ -10,6 +10,7 @@ import {
   ViewChild,
   ChangeDetectionStrategy
 } from '@angular/core';
+import {PrismEditor} from 'prism-code-editor';
 import {basicEditor, SetupOptions,} from 'prism-code-editor/setups';
 import {languages} from 'prism-code-editor/prism';
 import {PRISM_LANGUAGE_OHSOME_FILTER} from '../../../../prism-language-ohsome-filter';
@@ -30,7 +31,7 @@ export class PrismEditorComponent implements OnInit, OnChanges {
 
   @Output() valueChange = new EventEmitter<string>();
   @ViewChild('prismEditorElement', {static: true}) prismEditorElement: ElementRef<HTMLDivElement>;
-  editor;
+  editor: PrismEditor;
 
   ngOnInit(): void {
     // default options for prism editor with ohsome-filter language
@@ -55,12 +56,12 @@ export class PrismEditorComponent implements OnInit, OnChanges {
     this.editor = basicEditor(this.prismEditorElement.nativeElement, setupOptions);
 
     if(this.backgroundColor){
-      this.editor.scrollContainer.style.setProperty("--editor__bg", this.backgroundColor);
-      this.editor.scrollContainer.style.setProperty("--editor__bg-highlight", this.backgroundColor);
+      this.editor.container.style.setProperty("--pce-bg", this.backgroundColor);
+      this.editor.container.style.setProperty("--pce-bg-highlight", this.backgroundColor);
     }
 
-    this.editor.scrollContainer.style.setProperty("position", "relative");
-    this.editor.scrollContainer.style.setProperty("width", "100%");
+    this.editor.container.style.setProperty("position", "relative");
+    this.editor.container.style.setProperty("width", "100%");
 
   }
 

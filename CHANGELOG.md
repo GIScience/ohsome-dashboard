@@ -10,6 +10,7 @@ Changelog
 * fix(test): disable Node 26 built-in webstorage so jsdom localStorage is used
 * build: upgrade to vitest 5
 * chore: upgrade appwrite from v24.0.0 to v30.0.0
+* chore: major upgrade for prism-code-editor from 3.4.0 to 5.4.0
 
 [#107]: https://github.com/GIScience/ohsome-dashboard/pull/107
 [#109]: https://github.com/GIScience/ohsome-dashboard/pull/109
