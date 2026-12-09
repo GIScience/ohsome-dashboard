@@ -78,9 +78,9 @@
     "@types/plotly.js-dist-min": "^2.3.4",
     "@types/prismjs": "^1.26.5",
     "@types/tabulator-tables": "^6.3.6",
-    "@vitest/browser-webdriverio": "^4.1.9",
-    "@vitest/coverage-v8": "^4.1.9",
-    "@vitest/ui": "^4.1.9",
+    "@vitest/browser-webdriverio": "^5.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
     "angular-eslint": "^22.8.0",
     "baseline-browser-mapping": "^2.11.25",
     "eslint": "^10.11.0",
@@ -88,8 +88,8 @@
     "ts-node": "~10.9.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.70.1",
-    "vitest": "^4.1.9",
-    "webdriverio": "^9.29.0"
+    "vitest": "^5.1.2",
+    "webdriverio": "^9.33.1"
   },
   "allowScripts": {
     "@parcel/watcher@2.5.6": true,

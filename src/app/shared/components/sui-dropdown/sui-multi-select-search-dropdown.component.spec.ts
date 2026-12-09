@@ -1,7 +1,6 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {SuiMultiSelectSearchDropdownComponent} from './sui-multi-select-search-dropdown.component';
 import {beforeEach, describe, expect, it, vi} from "vitest";
-import {before} from 'node:test';
 
 describe('SuiDropdownComponent', () => {
   let component: SuiMultiSelectSearchDropdownComponent;
@@ -50,15 +49,12 @@ describe('SuiDropdownComponent', () => {
 
   it('updates value when dropdown changes', () => {
     let dropdownOptions: any;
-    before(() => {
-      (globalThis as any).$ = vi.fn(() => ({
-        dropdown: vi.fn((options) => {
-          dropdownOptions = options;
-        })
-      }));
-    (component as any).initDropdown()
-    })
-
+    (globalThis as any).$ = vi.fn(() => ({
+      dropdown: vi.fn((options) => {
+        dropdownOptions = options;
+      })
+    }));
+    (component as any).initDropdown();
 
     dropdownOptions.onChange('bus-stops');
 

@@ -8,6 +8,7 @@ Changelog
 * feat: add option to clip OQAPI indicators ([#109])
 * build: upgrade to node 26
 * fix(test): disable Node 26 built-in webstorage so jsdom localStorage is used
+* build: upgrade to vitest 5
 
 [#107]: https://github.com/GIScience/ohsome-dashboard/pull/107
 [#109]: https://github.com/GIScience/ohsome-dashboard/pull/109
@@ -102,7 +103,7 @@ This version requires [ohsome-quality-api](https://github.com/GIScience/ohsome-q
 * fix: use EPSG:3857 for GetFeatureInfo Requests
 * feat: render oqapi indicator description as HTML #17b5393
 * feat: render oqapi result description as HTML #6733a66
-* feat: add land cover class select field for thematic accuracy land cover indicator #65 
+* feat: add land cover class select field for thematic accuracy land cover indicator ([#65]) 
 
 [#65]: https://github.com/GIScience/ohsome-dashboard/issues/65
 
@@ -111,7 +112,7 @@ This version requires [ohsome-quality-api](https://github.com/GIScience/ohsome-q
 
 ## v1.5.4
 * fix: selected area name labels below map are not properly updated when areas are unselected in the map
-* fix: geojson boundary input with thin geometries #63
+* fix: geojson boundary input with thin geometries ([#63])
 
 [#63]: https://github.com/GIScience/ohsome-dashboard/issues/63
 

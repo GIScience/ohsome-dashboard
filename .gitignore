@@ -55,3 +55,6 @@ Thumbs.db
 /temp-test-repo/
 /temp-prod-repo/
 
+
+# Vitest 5 artifacts (failure screenshots, reports)
+/.vitest/
