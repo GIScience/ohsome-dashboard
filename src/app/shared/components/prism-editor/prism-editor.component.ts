@@ -25,7 +25,7 @@ import {PRISM_LANGUAGE_OHSOME_FILTER} from '../../../../prism-language-ohsome-fi
 
 export class PrismEditorComponent implements OnInit, OnChanges {
   @Input() value: string;
-  @Input() readonly: boolean = false;
+  @Input() readonly = false;
   @Input() partialSetupOptions: Omit<Partial<SetupOptions>, 'value' | 'readOnly' | 'onUpdate'>;
   @Input() backgroundColor?: string;
 

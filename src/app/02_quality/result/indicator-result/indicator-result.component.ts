@@ -38,7 +38,7 @@ export class IndicatorResultComponent implements OnInit {
 
   error: ErrorResponseJSON | undefined = undefined;
 
-  labelMap: { [K in IndicatorLabel]: string } = {
+  labelMap: Record<IndicatorLabel, string> = {
     green: $localize`high`,
     yellow: $localize`medium`,
     red: $localize`low`,
@@ -56,7 +56,7 @@ export class IndicatorResultComponent implements OnInit {
   }
 
   private prepareRequestBody() {
-    let body = {
+    const body = {
       topic: this.topicKey,
       bpolys: this.bpolys,
       clipped: this.clipped(),

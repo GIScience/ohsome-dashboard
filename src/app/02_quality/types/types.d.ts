@@ -2,6 +2,7 @@ import {Feature, MultiPolygon, Polygon} from 'geojson';
 import * as Plotly from 'plotly.js-dist-min';
 import BaseResponseJSON from './BaseResponseJSON';
 import {KeyValue} from '@angular/common';
+import {QualityDimensionKey} from './MetadataResponseJSON';
 
 interface RawTopicMetadata {
   name: string;
@@ -21,7 +22,7 @@ interface OqtAttribute {
 
 interface Topic extends RawTopicMetadata {
   key: string;
-  qualityDimensions?: { [qualityDimensionKey: string]: Checkbox<Indicator>[] };
+  qualityDimensions?: Record<QualityDimensionKey, Checkbox<Indicator>[]>;
 }
 
 
@@ -43,7 +44,8 @@ interface Indicator extends RawIndicatorMetadata {
 }
 
 // parameter information from the formValues
-type Params = { [paramName: string]: string | string[] | boolean }
+type ParamName = string;
+type Params = Record<ParamName, string | string[] | boolean>;
 type IndicatorParams = KeyValue<string, { "params": Params | null }>;
 
 interface RawAttributeMetadata {

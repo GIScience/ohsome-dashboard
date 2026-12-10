@@ -394,11 +394,11 @@ export class BoundaryInputComponent implements ControlValueAccessor, AfterViewIn
   onPmRemove(e) {
     const layer = e.layer as Layer;
     if (layer instanceof L.Rectangle) {
-      this.bboxLayersGroup.removeLayer(<Layer>layer);
+      this.bboxLayersGroup.removeLayer((layer as Layer));
     } else if (layer instanceof L.Circle) {
-      this.bcircleLayersGroup.removeLayer(<Layer>layer);
+      this.bcircleLayersGroup.removeLayer((layer as Layer));
     } else if (layer instanceof L.Polygon) {
-      this.bpolyLayersGroup.removeLayer(<Layer>layer);
+      this.bpolyLayersGroup.removeLayer((layer as Layer));
     }
 
     this.updateValueFromMap();

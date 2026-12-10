@@ -79,7 +79,7 @@ export default class Utils {
 
   static getUnitByMeasure(measure: string): string {
 
-    const units: { [measure: string]: string } = {
+    const units: Record<string, string> = {
       'count': '',
       'length': 'm',
       'area': 'm²'

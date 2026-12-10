@@ -120,7 +120,7 @@ export class OqtResultComponent implements OnInit, AfterViewInit {
 
     return indicatorsToBeQueried.reduce<IndicatorParams[]>((current, indicator) => {
 
-      let params: Params = Object.entries(this.formValues())
+      const params: Params = Object.entries(this.formValues())
         .filter(
           (entry): entry is [string, string | string[] | boolean] =>
             entry[1] !== undefined

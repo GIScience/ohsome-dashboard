@@ -39,7 +39,7 @@ function isTopic(topicParam: string | null, oqtApiMetadataProviderService): bool
   return !!topicParam && availableTopics.includes(topicParam);
 }
 
-function getLocalizedOqapiDocsUrl(baseUrl: string, path: string = ''): string {
+function getLocalizedOqapiDocsUrl(baseUrl: string, path = ''): string {
   const locale = localStorage.getItem('locale') || 'en';
   const localePrefix = locale === 'de' ? '' : 'en/';
   return `${baseUrl}/${localePrefix}${path}`;

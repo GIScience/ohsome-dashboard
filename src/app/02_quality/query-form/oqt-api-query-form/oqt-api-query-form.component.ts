@@ -94,7 +94,7 @@ export class OqtApiQueryFormComponent implements OnInit, OnDestroy {
   //Quality Dimensions
   public qualityDimensions: Record<string, RawQualityDimensionMetadata>;
   // current quality dimensions to display based on the selected topic
-  public currentQualityDimensions: Set<string> = new Set();
+  public currentQualityDimensions = new Set<string>();
 
   // Set values from Permalink
   // topic //TODO get from state service
@@ -236,10 +236,10 @@ export class OqtApiQueryFormComponent implements OnInit, OnDestroy {
     // 2. With indicator-keys lookup quality dimensions
     // 3. Add all dimension to a Set to ensure uniqueness
     // 4. assign new Set to bound variable currentQualityDimensions in one go
-    const tempCurrentQualityDimensions: Set<string> = new Set();
+    const tempCurrentQualityDimensions = new Set<string>();
 
     this.topics[topicKey].indicators
-      .flatMap((indicatorKey: string) => [this.indicators[indicatorKey]?.['qualityDimension']] as Array<string | undefined>)
+      .flatMap((indicatorKey: string) => [this.indicators[indicatorKey]?.['qualityDimension']] as (string | undefined)[])
       .forEach(qualityDimension => {
         if (qualityDimension) {
           tempCurrentQualityDimensions.add(qualityDimension);

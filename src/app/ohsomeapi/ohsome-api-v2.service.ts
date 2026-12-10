@@ -28,7 +28,7 @@ type FeaturesHttpError =
   | FeaturesTooManyRequestsError
   | FeaturesGatewayTimeoutError;
 
-export type FeaturesErrorMessage = { message: string };
+export interface FeaturesErrorMessage { message: string }
 export type FeaturesError =
   | { kind: 'validation'; error: FeaturesValidationError }
   | { kind: 'http'; error: HttpErrorResponse }

@@ -47,7 +47,7 @@ function computeGrowthRateCssClass(gRate: number | null): GrowthRateCssClass {
 
 function getUnitByMeasure(measure: string): string {
   let unit = '';
-  const units: { [measure: string]: string } = {
+  const units: Record<string, string> = {
     'count': '',
     'length': 'm',
     'area': 'm²',

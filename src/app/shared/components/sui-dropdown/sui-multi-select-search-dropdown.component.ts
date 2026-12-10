@@ -38,10 +38,10 @@ export class SuiMultiSelectSearchDropdownComponent
   disabled = input(false);
 
   options = input<object>({});
-  selectOptions = input<Array<KeyValue<string, {
+  selectOptions = input<KeyValue<string, {
     name: string;
     selected?: boolean;
-  }>>>([]);
+  }>[]>([]);
 
   multiple = input(false);
   searchable = input(true);
@@ -149,8 +149,8 @@ export class SuiMultiSelectSearchDropdownComponent
 
       if (value !== undefined && value !== null) {
         // queueMicrotask(() => {
-          $(this.dropdown.nativeElement)
-            .dropdown('set exactly', value);
+        $(this.dropdown.nativeElement)
+          .dropdown('set exactly', value);
         // });
       }
 
