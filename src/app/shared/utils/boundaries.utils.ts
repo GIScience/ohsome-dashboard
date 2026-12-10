@@ -1,11 +1,32 @@
-import {BBox, Feature, MultiPolygon, Polygon} from 'geojson';
+import {BBox, Feature, MultiPolygon, Polygon, Position} from 'geojson';
 import {featureCollection, polygon} from '@turf/helpers';
 import {default as bbox2geojson} from '@turf/bbox-polygon';
 import union from '@turf/union';
 import truncate from '@turf/truncate';
+import area from '@turf/area';
+import length from '@turf/length';
 import {Bboxes, Bpolys} from './aoi';
 
 const UNION_COORDINATE_PRECISION = 6;
+
+// Neighbouring boundaries that were simplified independently do not share their border exactly.
+// Their union then might contains thin gaps along the former border.
+// Holes that are smaller than
+// UNION_GAP_MIN_AREA_M2, or crack-shaped (low compactness and narrow), are removed.
+const UNION_GAP_MIN_AREA_M2 = 500;
+
+// Polsby-Popper compactness 4πA/P² (the isoperimetric quotient): 1 for a circle, close to 0 for long thin cracks.
+// Source: D. D. Polsby, R. D. Popper (1991): "The Third Criterion: Compactness as a Procedural Safeguard
+// Against Partisan Gerrymandering", Yale Law & Policy Review 9(2), 301–353.
+// Based on: Joseph E. Schwartzberg,
+// Reapportionment, Gerrymanders, and the Notion of Compactness, 50 MINN. L.
+// REV. 443 (1966).
+// Available at: https://doi.org/10.24926/265535.2601
+// See also https://en.wikipedia.org/wiki/Polsby%E2%80%93Popper_test
+const UNION_GAP_MAX_COMPACTNESS = 0.1;
+
+// mean width 2A/P, approximately the width of a long thin crack
+const UNION_GAP_MAX_WIDTH_M = 50;
 
 
 /**
@@ -196,5 +217,33 @@ function unionWithConsistentPrecision(
     throw new Error(`Couldn't union the given PolygonFeatures: ${message}`);
   }
 
-  return unionedFeature && truncate(unionedFeature, {precision: UNION_COORDINATE_PRECISION, mutate: true});
+  return unionedFeature && truncate(removeUnionGaps(unionedFeature), {precision: UNION_COORDINATE_PRECISION, mutate: true});
+}
+
+/**
+ * Removes holes that are gaps between the unioned boundaries rather than real holes
+ * (see UNION_GAP_* constants).
+ */
+function removeUnionGaps(feature: Feature<Polygon | MultiPolygon>): Feature<Polygon | MultiPolygon> {
+  const withoutGaps = (rings: Position[][]) => [rings[0], ...rings.slice(1).filter(hole => !isUnionGap(hole))];
+  const geometry = feature.geometry;
+  switch (geometry.type) {
+    case 'Polygon':
+      feature.geometry = {...geometry, coordinates: withoutGaps(geometry.coordinates)};
+      break;
+    case 'MultiPolygon':
+      feature.geometry = {...geometry, coordinates: geometry.coordinates.map(withoutGaps)};
+      break;
+  }
+  return feature;
+}
+
+function isUnionGap(hole: Position[]): boolean {
+  const holePolygon = polygon([hole]);
+  const holeArea = area(holePolygon); // m²
+  if (holeArea < UNION_GAP_MIN_AREA_M2) return true;
+  const perimeter = length(holePolygon, {units: 'meters'});
+  const compactness = 4 * Math.PI * holeArea / (perimeter * perimeter);
+  const meanWidth = 2 * holeArea / perimeter;
+  return compactness < UNION_GAP_MAX_COMPACTNESS && meanWidth < UNION_GAP_MAX_WIDTH_M;
 }
