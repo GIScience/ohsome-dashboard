@@ -92,8 +92,6 @@ describe('IndicatorResultComponent', () => {
 
     expect(component.isLoading).toBe(false);
     expect(component.error).toBeUndefined();
-    // allow usage of any to access private method
-    // eslint-disable-next-line  @typescript-eslint/no-explicit-any
     expect((component as any).handleResponse).toHaveBeenCalled();
   });
 
@@ -107,9 +105,7 @@ describe('IndicatorResultComponent', () => {
 
     vi.spyOn(component['oqtApi'], 'getIndicator').mockReturnValue(throwError(() => mockError));
 
-    // allow usage of any to access private method
-    // eslint-disable-next-line  @typescript-eslint/no-explicit-any
-    (component as any).getIndicatorResults();
+   (component as any).getIndicatorResults();
 
     expect(component.isLoading).toBe(false);
     expect(component.error).toEqual(mockError.error);
@@ -120,8 +116,6 @@ describe('IndicatorResultComponent', () => {
     vi.spyOn(component['oqtApiMetadataProviderService'], 'getOqtApiMetadata').mockReturnValue(oqtApiMetadataResponseMock);
     vi.spyOn(component, 'createDisplayQualityLabel').mockReturnValue('Test Label');
 
-    // allow usage of any to access private method
-    // eslint-disable-next-line  @typescript-eslint/no-explicit-any
     (component as any).handleResponse(indicatorResponseMock);
 
     expect(component.plotlyDataLayoutConfig).toBeDefined();
@@ -141,8 +135,6 @@ describe('IndicatorResultComponent', () => {
       }
     };
 
-    // allow usage of any to access private method
-    // eslint-disable-next-line  @typescript-eslint/no-explicit-any
     (component as any).setChartData(figure);
 
     const layout = component.plotlyDataLayoutConfig?.layout as Record<string, {tickmode?: string}>;
