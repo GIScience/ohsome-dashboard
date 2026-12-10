@@ -57,6 +57,42 @@ describe('bonudaries.utils', () => {
     expect(coordinates).toContainEqual(p4);
   });
 
+  describe('unionPolygonFeatures(features) gaps between neighbouring boundaries', () => {
+    // left and right block with a vertical gap of gapWidth degrees in between,
+    // closed by a strip on top and bottom, so the gap becomes a hole of the union (~52°N)
+    function featuresAroundGap(gapWidth: number, gapHeight: number): Feature<Polygon>[] {
+      const rect = (id: string, x1: number, y1: number, x2: number, y2: number): Feature<Polygon> => ({
+        type: 'Feature', id, properties: {},
+        geometry: {type: 'Polygon', coordinates: [[[x1, y1], [x2, y1], [x2, y2], [x1, y2], [x1, y1]]]},
+      });
+      const top = 52 + gapHeight;
+      return [
+        rect('left', 7, 52, 7.01, top),
+        rect('right', 7.01 + gapWidth, 52, 7.02, top),
+        rect('top', 7, top, 7.02, top + 0.001),
+        rect('bottom', 7, 51.999, 7.02, 52),
+      ];
+    }
+
+    const holes = (feature: Feature) => (feature.geometry as Polygon).coordinates.slice(1);
+
+    it('removes a long thin crack (~1.4 m x 1.1 km)', () => {
+      const result = unionPolygonFeatures(featuresAroundGap(0.00002, 0.01));
+      expect(result.geometry.type).toBe('Polygon');
+      expect(holes(result)).toHaveLength(0);
+    });
+
+    it('removes a small hole below the minimum area (~14 m x 33 m)', () => {
+      const result = unionPolygonFeatures(featuresAroundGap(0.0002, 0.0003));
+      expect(holes(result)).toHaveLength(0);
+    });
+
+    it('keeps a wide hole that is not crack-shaped (~140 m x 1.1 km)', () => {
+      const result = unionPolygonFeatures(featuresAroundGap(0.002, 0.01));
+      expect(holes(result)).toHaveLength(1);
+    });
+  });
+
   function makeFeature(properties: Record<string, unknown> | null, id?: string | number): Feature<Point> {
     return {
       type: 'Feature',
