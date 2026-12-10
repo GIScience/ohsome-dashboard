@@ -68,8 +68,7 @@ export const groupByTagHandler: QueryHandler<FeaturesResponse> = {
         stackgroup: 'one',
         mode: 'none'
       }
-      // @ts-ignore
-    }).sort((traceA, traceB) => traceB.y[length - 1] - traceA.y[length - 1]);
+    }).sort((traceA, traceB) => (traceB.y as number[])[length - 1] - (traceA.y as number[])[length - 1]);
 
     const hovermode: Layout['hovermode'] = traces.length <= 10 ? 'x unified' : 'closest';
 

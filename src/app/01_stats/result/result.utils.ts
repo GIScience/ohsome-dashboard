@@ -16,12 +16,11 @@ function percentFormatter(percent: number | null): string {
   percent *= 100;
 
   let decimals = 0;
-  let smallSign = '';
 
   if (Math.abs(percent) < 10) {
     decimals = 2;
     if (Math.abs(percent) < 0.01 && Math.abs(percent) > 0) {
-      smallSign = (percent > 0) ? '< ' : '> -';
+      const smallSign = (percent > 0) ? '< ' : '> -';
       return smallSign + '0.01';
     }
   } else if (Math.abs(percent) < 100) {
@@ -43,24 +42,6 @@ function computeGrowthRateCssClass(gRate: number | null): GrowthRateCssClass {
     // (gRate === 0)
     return 'right';
   }
-}
-
-function getUnitByMeasure(measure: string): string {
-  let unit = '';
-  const units: Record<string, string> = {
-    'count': '',
-    'length': 'm',
-    'area': 'm²',
-    'perimeter': 'm'
-  }
-
-  try {
-    unit = units[measure];
-  } catch (e) {
-    throw new TypeError(`${measure} has no known unit. ${e}`)
-  }
-
-  return unit;
 }
 
 const UNITS = {
@@ -101,7 +82,6 @@ export {
   getCSVHeader,
   percentFormatter,
   computeGrowthRateCssClass,
-  getUnitByMeasure,
   UNITS,
   kFormatter
 };

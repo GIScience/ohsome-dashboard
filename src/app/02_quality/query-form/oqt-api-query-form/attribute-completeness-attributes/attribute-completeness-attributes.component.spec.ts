@@ -477,7 +477,7 @@ describe('AttributeCompletenessIndicatorComponent', () => {
 
     //mocking jQuery-SemanticUI extensions
     beforeEach(() => {
-      (globalThis as any).$ = (selector?: any) => ({
+      (globalThis as any).$ = () => ({
         modal: vi.fn().mockReturnThis(),
         accordion: vi.fn(),
         dropdown: vi.fn(),

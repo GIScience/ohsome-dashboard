@@ -22,7 +22,7 @@ import {OqtApiMetadataProviderService} from '../../02_quality/oqt-api-metadata-p
 import {groupByTagHandler} from '../queryHandler/GroupByTagHandler';
 import {StateService} from '../../singelton-services/state.service';
 import {getMeasureLabel} from '../../shared/utils/form.utils';
-import {getUnitByMeasure} from './result.utils';
+import Utils from '../../../utils';
 
 declare const $: any;
 
@@ -58,7 +58,7 @@ export class ResultComponent implements OnInit, AfterViewInit/*, AfterContentIni
   public isLoading = false;
 
   protected handlerComponent = signal<Type<unknown> | null>(null);
-  protected handlerInputs = signal<{}>({});
+  protected handlerInputs = signal<Record<string, unknown>>({});
   private handler = computed(() => {
     const handler = this.queryHandlerRegistry.find(h => h.matches(this.formValues()));
     if (!handler) {
@@ -80,7 +80,7 @@ export class ResultComponent implements OnInit, AfterViewInit/*, AfterContentIni
 
   ngOnInit() {
 
-    this.unit = getUnitByMeasure(this.formValues().measure);
+    this.unit = Utils.getUnitByMeasure(this.formValues().measure);
 
     this.isLoading = true;
 

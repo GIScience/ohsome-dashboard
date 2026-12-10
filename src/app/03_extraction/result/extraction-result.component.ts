@@ -72,7 +72,7 @@ export class ExtractionResultComponent {
       time: formValues.time,
       filter: this.getFilterFromFormVaulues(formValues),
     }
-    // @ts-ignore
+    // @ts-expect-error URLSearchParams expects string values
     return new URLSearchParams(params);
 
   }

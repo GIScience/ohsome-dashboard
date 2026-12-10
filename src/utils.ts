@@ -82,7 +82,8 @@ export default class Utils {
     const units: Record<string, string> = {
       'count': '',
       'length': 'm',
-      'area': 'm²'
+      'area': 'm²',
+      'perimeter': 'm'
     }
 
     const unit = units[measure];

@@ -136,7 +136,7 @@ export class BoundaryInputComponent implements ControlValueAccessor, AfterViewIn
     this.propagateChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(): void {
     // throw new Error("Method not implemented.");
   }
 
@@ -310,7 +310,7 @@ export class BoundaryInputComponent implements ControlValueAccessor, AfterViewIn
           maskLayer.addTo(this.map);
         }
       } catch (e) {
-        throw new Error('Could not create maskLayer from: ' + JSON.stringify(this.options.maskPoly));
+        throw new Error('Could not create maskLayer from: ' + JSON.stringify(this.options.maskPoly), {cause: e});
       }
     }
 
@@ -321,7 +321,7 @@ export class BoundaryInputComponent implements ControlValueAccessor, AfterViewIn
         this.addOrUpdateUserDefinedLayers(this.options.userDefinedPolygonLayers);
         this.userDefinedLayersGroup.addTo(this.map);
       } catch (e) {
-        throw new Error('Could not create user-defined layer from: ' + JSON.stringify(e));
+        throw new Error('Could not create user-defined layer from: ' + JSON.stringify(e), {cause: e});
       }
     }
 

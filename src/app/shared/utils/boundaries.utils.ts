@@ -214,7 +214,7 @@ function unionWithConsistentPrecision(
     unionedFeature = union(featureCollection(normalizedFeatures));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Couldn't union the given PolygonFeatures: ${message}`);
+    throw new Error(`Couldn't union the given PolygonFeatures: ${message}`, {cause: error});
   }
 
   return unionedFeature && truncate(removeUnionGaps(unionedFeature), {precision: UNION_COORDINATE_PRECISION, mutate: true});

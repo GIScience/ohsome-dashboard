@@ -17,7 +17,8 @@ describe('ResultComponent', () => {
     bboxes: '8.9,48.8,9.0,48.9',
     start: '2025-01-01Z',
     end: '2026-01-01Z',
-    interval: 'P1M'
+    interval: 'P1M',
+    measure: 'count'
   };
 
   beforeEach(async () => {
