@@ -17,6 +17,7 @@ import {
 } from './app-initializers';
 import {authInterceptor} from './app/interceptors/auth.interceptor';
 import {timeoutInterceptor} from './app/interceptors/timeout.interceptor';
+import {prefetchPlotly} from './app/shared/components/plotly-chart/plotly-loader';
 
 
 bootstrapApplication(AppComponent, {
@@ -50,4 +51,7 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(withInterceptors([authInterceptor, timeoutInterceptor]))
   ]
 })
+  // once the app is rendered and its startup requests are done, load large libraries needed later in the background
+  .then(appRef => appRef.whenStable())
+  .then(() => prefetchPlotly())
   .catch(err => console.error(err));

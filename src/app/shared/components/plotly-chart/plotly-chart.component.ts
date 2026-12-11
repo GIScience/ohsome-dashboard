@@ -1,6 +1,7 @@
 import {afterRenderEffect, ChangeDetectionStrategy, Component, ElementRef, input, viewChild} from '@angular/core';
-import Plotly from 'plotly.js-dist-min';
+import type {PlotlyDataLayoutConfig} from 'plotly.js-dist-min';
 import Utils from '../../../../utils';
+import {loadPlotly} from './plotly-loader';
 
 @Component({
   selector: 'app-plotly-chart',
@@ -11,8 +12,11 @@ import Utils from '../../../../utils';
 export class PlotlyChartComponent {
 
   // 👇 signal-based input
-  plotlyDataLayoutConfig = input.required<Plotly.PlotlyDataLayoutConfig>();
+  plotlyDataLayoutConfig = input.required<PlotlyDataLayoutConfig>();
   chartDiv = viewChild.required<ElementRef<HTMLDivElement>>('chart');
+
+  // increases on every render, so a plotly load that finishes late does not draw an outdated config
+  private renderRequest = 0;
 
   constructor() {
     afterRenderEffect(() => {
@@ -28,13 +32,13 @@ export class PlotlyChartComponent {
       if (!cfg || !this.chartDiv().nativeElement) return;
 
       const {data, layout, config} = cfg;
+      const element = this.chartDiv().nativeElement;
+      const request = ++this.renderRequest;
 
-      Plotly.react(
-        this.chartDiv().nativeElement,
-        data,
-        layout,
-        config
-      );
+      loadPlotly().then(plotly => {
+        if (request !== this.renderRequest) return;
+        plotly.react(element, data, layout, config);
+      });
 
     });
   }
