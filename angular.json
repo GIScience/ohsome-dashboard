@@ -56,8 +56,14 @@
             "allowedCommonJsDependencies": [
               "leaflet",
               "moment",
-              "@giscience/ohsome-js-utils",
-              "plotly.js-dist-min"
+              "plotly.js-dist-min",
+              "@geoman-io/leaflet-geoman-free",
+              "papaparse",
+              "fast-deep-equal",
+              "buffer",
+              "base64-js",
+              "ieee754",
+              "json-bigint"
             ],
             "browser": "src/main.ts"
           },
