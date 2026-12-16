@@ -48,6 +48,7 @@ function bridgeThematicAttributeMap(): Record<
     "name": { name: $localize`Name`},
     "width": { name: $localize`:bridge attribute|Width of a bridge:Width`},
     "height": { name: $localize`:bridge attribute|Height of a bridge:Height`},
+    "weight": { name: $localize`Weight`},
   };
 }
 
