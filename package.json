@@ -1,6 +1,6 @@
 {
   "name": "@giscience/dashboard",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "license": "GPL-3.0-only",
   "engines": {
     "node": ">=26.0.0"
